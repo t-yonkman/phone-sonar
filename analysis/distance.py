@@ -17,6 +17,7 @@ to object to the far mic, nearly a straight line in distance over 10 to 20 cm.
 Also here: the same object at the same mark placed twice, how much of the error is noise, whether the error grows
 through a block, and how far an object's echo stands above an empty trial.
 """
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -211,3 +212,13 @@ if __name__ == "__main__":
     out = Path(__file__).parent.parent / "docs" / "distance.png"
     fig.savefig(out, dpi=110)
     print("\nwrote", out)
+
+    # the same points, for the interactive version on tyonkman.dev
+    data = Path(__file__).parent.parent / "docs" / "data"
+    data.mkdir(parents=True, exist_ok=True)
+    out = data / "distance.json"
+    out.write_text(json.dumps({
+        "recordings": [{"set": set_id[i], "block": str(block[i]), "object": OBJECTS[obj[i]], "placed_cm": round(float(d[i]), 1),
+                        "read_cm": round(float(best[i]), 2), "level_db": round(float(objects[i]), 1)} for i in range(len(rows))],
+        "empty_db": [round(float(b), 1) for b in blanks]}, indent=1))
+    print("wrote", out)
