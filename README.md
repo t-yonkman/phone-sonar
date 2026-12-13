@@ -43,23 +43,6 @@ Trained on blocks A to C alone, it also names 49 of 52 recordings from earlier s
 
 *Blocks A to C. Left: distance read from the echo, not knowing the object. Right: how loud each echo is.*
 
-## Limitations
-
-- **Strength, not shape.** It names the objects mostly by how strongly they reflect. Strength and delay alone
-  name 38 of 42, and removing loudness drops the model to 31.
-- **Too little bandwidth.** Range resolution is set by bandwidth, c/2B
-  ([Klauder et al., 1960](https://archive.org/details/bstj39-4-745)). The speakers deliver about 2.5 kHz, and
-  each echo spans about 5 cm. Both objects are smaller than that, so their echoes are no wider than the ping.
-  More data won't fix this; more bandwidth might.
-- **The bobblehead up close.** Its echo is weak at 10 to 14 cm, and the error can repeat: one mark placed twice
-  read 16.7 and 16.6 cm at 14. The echo holds steady from ping to ping, so it isn't moving. The cause is unknown.
-
-## The next trials
-
-1. **The bobblehead at 10 to 14 cm, at measured angles.** Why does the echo fall apart there?
-2. **A wider chirp, about 10 to 22 kHz.** Does shape become readable, and how audible is it?
-3. **A third object.** The model has no answer for "something else".
-
 ## How it works
 
 ![One 100 ms cycle of the empty scene as both mics recorded it, and the bottom mic by frequency](docs/figures/1_what_the_mics_hear.png)
@@ -78,6 +61,23 @@ Trained on blocks A to C alone, it also names 49 of 52 recordings from earlier s
 
 A nearest class mean on the same input names 41 of 42 and 13 of 14, against the CNN's 42 and 14, so these data
 barely make the case for the network. The model is 48 KB in ExecuTorch, with the signal chain in Java.
+
+## Limitations
+
+- **Strength, not shape.** It names the objects mostly by how strongly they reflect. Strength and delay alone
+  name 38 of 42, and removing loudness drops the model to 31.
+- **Too little bandwidth.** Range resolution is set by bandwidth, c/2B
+  ([Klauder et al., 1960](https://archive.org/details/bstj39-4-745)). The speakers deliver about 2.5 kHz, and
+  each echo spans about 5 cm. Both objects are smaller than that, so their echoes are no wider than the ping.
+  More data won't fix this; more bandwidth might.
+- **The bobblehead up close.** Its echo is weak at 10 to 14 cm, and the error can repeat: one mark placed twice
+  read 16.7 and 16.6 cm at 14. The echo holds steady from ping to ping, so it isn't moving. The cause is unknown.
+
+## The next trials
+
+1. **The bobblehead at 10 to 14 cm, at measured angles.** Why does the echo fall apart there?
+2. **A wider chirp, about 10 to 22 kHz.** Does shape become readable, and how audible is it?
+3. **A third object.** The model has no answer for "something else".
 
 ## More
 
