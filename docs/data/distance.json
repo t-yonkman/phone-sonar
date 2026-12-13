@@ -1,0 +1,345 @@
+{
+ "recordings": [
+  {
+   "set": "20261101_180455",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 16.0,
+   "read_cm": 14.98,
+   "level_db": -42.9
+  },
+  {
+   "set": "20261101_180455",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 16.0,
+   "read_cm": 15.16,
+   "level_db": -51.4
+  },
+  {
+   "set": "20261101_180641",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 20.0,
+   "read_cm": 19.97,
+   "level_db": -40.6
+  },
+  {
+   "set": "20261101_180641",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 20.0,
+   "read_cm": 19.18,
+   "level_db": -44.6
+  },
+  {
+   "set": "20261101_180816",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 18.0,
+   "read_cm": 18.32,
+   "level_db": -41.3
+  },
+  {
+   "set": "20261101_180816",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 18.0,
+   "read_cm": 18.17,
+   "level_db": -43.5
+  },
+  {
+   "set": "20261101_180949",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 10.0,
+   "read_cm": 11.36,
+   "level_db": -33.5
+  },
+  {
+   "set": "20261101_180949",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 10.0,
+   "read_cm": 16.45,
+   "level_db": -48.7
+  },
+  {
+   "set": "20261101_181201",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 14.0,
+   "read_cm": 14.54,
+   "level_db": -38.5
+  },
+  {
+   "set": "20261101_181201",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 14.0,
+   "read_cm": 14.78,
+   "level_db": -49.2
+  },
+  {
+   "set": "20261101_181335",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 12.0,
+   "read_cm": 12.59,
+   "level_db": -36.8
+  },
+  {
+   "set": "20261101_181335",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 12.0,
+   "read_cm": 8.91,
+   "level_db": -52.0
+  },
+  {
+   "set": "20261101_181509",
+   "block": "A",
+   "object": "fish",
+   "placed_cm": 16.0,
+   "read_cm": 16.1,
+   "level_db": -38.5
+  },
+  {
+   "set": "20261101_181509",
+   "block": "A",
+   "object": "bobblehead",
+   "placed_cm": 16.0,
+   "read_cm": 16.01,
+   "level_db": -46.6
+  },
+  {
+   "set": "20261101_182853",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 16.0,
+   "read_cm": 14.81,
+   "level_db": -41.6
+  },
+  {
+   "set": "20261101_182853",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 16.0,
+   "read_cm": 15.76,
+   "level_db": -43.6
+  },
+  {
+   "set": "20261101_183029",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 10.0,
+   "read_cm": 11.44,
+   "level_db": -35.3
+  },
+  {
+   "set": "20261101_183029",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 10.0,
+   "read_cm": 9.74,
+   "level_db": -51.5
+  },
+  {
+   "set": "20261101_183203",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 14.0,
+   "read_cm": 14.35,
+   "level_db": -37.8
+  },
+  {
+   "set": "20261101_183203",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 14.0,
+   "read_cm": 13.93,
+   "level_db": -50.3
+  },
+  {
+   "set": "20261101_183338",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 20.0,
+   "read_cm": 19.41,
+   "level_db": -42.7
+  },
+  {
+   "set": "20261101_183338",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 20.0,
+   "read_cm": 18.67,
+   "level_db": -43.6
+  },
+  {
+   "set": "20261101_183514",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 18.0,
+   "read_cm": 17.77,
+   "level_db": -41.1
+  },
+  {
+   "set": "20261101_183514",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 18.0,
+   "read_cm": 17.23,
+   "level_db": -43.8
+  },
+  {
+   "set": "20261101_183725",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 12.0,
+   "read_cm": 12.58,
+   "level_db": -36.7
+  },
+  {
+   "set": "20261101_183725",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 12.0,
+   "read_cm": 12.26,
+   "level_db": -46.5
+  },
+  {
+   "set": "20261101_183858",
+   "block": "B",
+   "object": "fish",
+   "placed_cm": 16.0,
+   "read_cm": 15.13,
+   "level_db": -40.2
+  },
+  {
+   "set": "20261101_183858",
+   "block": "B",
+   "object": "bobblehead",
+   "placed_cm": 16.0,
+   "read_cm": 16.82,
+   "level_db": -43.3
+  },
+  {
+   "set": "20261101_184117",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 12.0,
+   "read_cm": 12.91,
+   "level_db": -37.6
+  },
+  {
+   "set": "20261101_184117",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 12.0,
+   "read_cm": 12.27,
+   "level_db": -47.9
+  },
+  {
+   "set": "20261101_184325",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 16.0,
+   "read_cm": 15.49,
+   "level_db": -38.6
+  },
+  {
+   "set": "20261101_184325",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 16.0,
+   "read_cm": 16.49,
+   "level_db": -43.1
+  },
+  {
+   "set": "20261101_184500",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 14.0,
+   "read_cm": 13.86,
+   "level_db": -35.5
+  },
+  {
+   "set": "20261101_184500",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 14.0,
+   "read_cm": 11.15,
+   "level_db": -59.1
+  },
+  {
+   "set": "20261101_184632",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 18.0,
+   "read_cm": 16.8,
+   "level_db": -45.0
+  },
+  {
+   "set": "20261101_184632",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 18.0,
+   "read_cm": 17.69,
+   "level_db": -43.5
+  },
+  {
+   "set": "20261101_184806",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 20.0,
+   "read_cm": 19.01,
+   "level_db": -44.3
+  },
+  {
+   "set": "20261101_184806",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 20.0,
+   "read_cm": 18.72,
+   "level_db": -45.9
+  },
+  {
+   "set": "20261101_184939",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 10.0,
+   "read_cm": 10.69,
+   "level_db": -41.3
+  },
+  {
+   "set": "20261101_184939",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 10.0,
+   "read_cm": 9.11,
+   "level_db": -52.0
+  },
+  {
+   "set": "20261101_185114",
+   "block": "C",
+   "object": "fish",
+   "placed_cm": 12.0,
+   "read_cm": 12.69,
+   "level_db": -37.2
+  },
+  {
+   "set": "20261101_185114",
+   "block": "C",
+   "object": "bobblehead",
+   "placed_cm": 12.0,
+   "read_cm": 15.08,
+   "level_db": -52.3
+  }
+ ],
+ "empty_db": [
+  -57.5,
+  -60.5,
+  -55.6
+ ]
+}
