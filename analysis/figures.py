@@ -4,6 +4,7 @@
 1_what_the_mics_hear.png   one cycle of a background recording as the two mics recorded it, and its spectrogram
 2_every_cycle.png          every cycle of the empty scene, the fish and the bobblehead from one set
 3_echo_shape.png           three ways to describe the object's echo that do not depend on when it arrived
+../data/raw_signal.json    the raw signal behind 1 and 2, for the interactive version on tyonkman.dev
 
 Needs the recordings in recordings/sets. Prints the numbers the write-up quotes.
 """
@@ -339,8 +340,36 @@ def echo_shape():
     save(fig, "3_echo_shape.png")
 
 
+DATA = Path(__file__).parent.parent / "docs" / "data"
+
+
+def raw_signal():
+    """The raw signal behind figures 1 and 2, for the interactive version on tyonkman.dev: one 100 ms cycle of each of
+    SHOWN's three recordings from both mics, and, over the bottom speaker's ping at the top mic, the range of every cycle
+    and the mean outline in the ping band. Levels are mic level times 100,000, rounded."""
+    k = 10                                                   # one cycle from about a second in, as figure 1 shows
+    out = {"set": SHOWN, "fs": 48000, "scale": 100000, "cycle_index": k, "zoom_ms": 14, "scenes": {}}
+    for label, name in SCENES:
+        c = cycles(label)
+        z = c[:, ZOOM, 0]
+        outline = np.abs(signal.hilbert(cycles(label, band=True)[:, ZOOM, 0], axis=1)).mean(0)
+        out["scenes"][label] = {
+            "name": name, "cycles": len(c),
+            "top": np.rint(c[k, :, 0] * 1e5).astype(int).tolist(),
+            "bottom": np.rint(c[k, :, 1] * 1e5).astype(int).tolist(),
+            "zoom_min": np.rint(z.min(0) * 1e5).astype(int).tolist(),
+            "zoom_max": np.rint(z.max(0) * 1e5).astype(int).tolist(),
+            "outline": np.rint(outline * 1e5).astype(int).tolist(),
+        }
+    DATA.mkdir(parents=True, exist_ok=True)
+    path = DATA / "raw_signal.json"
+    path.write_text(json.dumps(out, separators=(",", ":")))
+    print("wrote", path)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     what_the_mics_hear()
     every_cycle()
+    raw_signal()
     echo_shape()

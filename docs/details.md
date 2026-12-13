@@ -237,7 +237,7 @@ trained on the 15 sets up to 13 October, tested on the 11 recorded on 27 October
 | Trained on the 15 sets up to 13 October, tested on the 11 from 27 October (22 recordings) | 18 of 22 (79%) | 16 of 22 (73%) |
 | Control: both echoes equally loud over the same noise, each set held out | 44 of 52 (81%) | 45 of 52 (82%) |
 
-**Errors by object**, counted separately because in a real search they would not cost the same.
+**Errors by object**, counted separately because the two mistakes need not cost the same.
 Held out by set, 4 of the CNN's 5 misses are fish named the bobblehead (sets 190605, 195619, 195930
 and 200048); the fifth is the bobblehead of 195822, named the fish. The baseline misses 4 fish and 2
 bobbleheads. On the phone, the second field test missed 3 fish and 1 bobblehead, and the first missed
@@ -452,41 +452,32 @@ the repository also holds that model retrained on all 26 sets.
 
 ## Limits
 
-Only the signal processing here would carry over to a search sonar. The differences, most important
-first:
+What the setup can and can't show, most important first:
 
-**The targets are acoustically hard; a body in water is not.** Acoustic impedance, density times
-sound speed, is about 410 rayl for air, 1.5 million for water, and millions for dense solids. In air
-any dense solid reflects about 99.9% of the sound energy at its surface, whatever it is made of, so
-both printed objects are near-perfect mirrors and the echo carries their outline and nothing else.
-In water, soft tissue (about 1.6 million rayl) is nearly matched to its surroundings and reflects
-well under 1% at the skin. A body returns sound mainly from the air in its lungs and from bone, a
-real fish mainly from its swim bladder. Those echoes are weaker and far more variable: they depend on
-how much gas there is (depth compresses it, and drowning can replace it with water) and on what is
-inside the target, not on its shape. Nothing here measures how separable such targets are.
+**The objects are acoustically hard.** Acoustic impedance, density times sound speed, is about 410 rayl
+for air and millions for dense solids. In air any dense solid reflects about 99.9% of the sound energy at
+its surface, whatever it is made of, so both printed objects are near-perfect mirrors and the echo
+carries their outline and nothing else. Nothing here tests telling objects apart by what they are made
+of, or targets that reflect weakly.
 
 **There is no beam.** Beam width is set by the aperture in wavelengths. At 18 to 22.5 kHz the
 wavelength in air is 15 to 19 mm, larger than the phone's speaker and mic openings, so each sends
 and receives in nearly all directions; a 10 degree beam would need an aperture about 10 cm across.
-The phone cannot go higher, because 48 kHz sampling stops at 24 kHz. A search sonar typically works
-at hundreds of kilohertz, where the wavelength in water is a few millimetres and a transducer a few
-centimetres across is many wavelengths wide. Its beam gives bearing, keeps everything outside it out
-of the echo, and concentrates the energy; one transducer, swept, is enough.
+The phone cannot go higher, because 48 kHz sampling stops at 24 kHz.
 
 Without a beam, everything in range in every direction lands in one echo: floor, walls, whoever is
 nearby. The phone substitutes three things: a transmitter and receiver 16 cm apart, subtraction of
 the empty scene, and ignoring delays the object cannot produce.
 
-**A search has no empty scene to subtract.** Subtraction needs the same scene, unchanged, without the
+**It needs an empty scene to subtract.** Subtraction needs the same scene, unchanged, without the
 target. Two of the three wrong guesses in the first field test appear to come from something up to
-half a metre away changing between two recordings on an indoor floor. Open water is never still, and
-there is no recording of it from before the person went in.
+half a metre away changing between two recordings on an indoor floor. Anything that moves between the
+empty recording and the test shows up as an echo.
 
 **It listens while it transmits.** The 10 ms chirp is 3.4 m long in air, against about 25 cm from
 speaker to object to mic, so the echo arrives while the ping is still being sent. That works only
 because speaker and mic are separate, at the price of the direct sound reaching the mic stronger than
-the echo. A single transducer cannot listen while it transmits: it sends short pings and is blind
-close in.
+the echo.
 
 **Scale and scope.** 10 to 20 cm, not tens of metres; one stationary phone on a stand, not a moving
 handheld device; two objects, one at a time, on the centre line. It reads distance but not sideways
