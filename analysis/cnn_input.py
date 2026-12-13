@@ -50,10 +50,14 @@ def entry(s, o, names, pairs):
 
 
 if __name__ == "__main__":
+    if not any(FOLDER.glob("set_*.wav")):
+        raise SystemExit(f"No recordings in {FOLDER}: this needs the PC that has them")
+    if not any(SEALED.glob("set_*.wav")):
+        print(f"No block D recordings in {SEALED}: writing blocks A to C only")
     names, measured = read()
     pairs = cross(names)
     sets = sorted((s for s in measured if s["block"]), key=lambda s: s["id"])
-    if SEALED.exists():
+    if any(SEALED.glob("set_*.wav")):
         sets += sorted(read(SEALED)[1], key=lambda s: s["id"])
     rows = [entry(s, o, names, pairs) for s in sets for o in OBJECTS]
     print(f"{len(rows)} recordings, blocks {' '.join(sorted({r['block'] for r in rows}))}")
