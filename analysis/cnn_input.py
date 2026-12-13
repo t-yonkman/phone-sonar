@@ -1,7 +1,7 @@
 """What the network is given, for every recording in blocks A to D.    python cnn_input.py
 
 Writes docs/data/cnn_input.json, for the interactive version on tyonkman.dev. Needs the recordings in
-recordings/sets (blocks A to C) and recordings/sealed (block D).
+recordings/sets (blocks A to C) and recordings/sealed (block D), and numpy, scipy and soundfile; not torch.
 
 Each recording is read the way sealed.py reads it with the frozen model: its pings averaged in fours against
 the set's empty scene, the echo's edge found on the crossing paths, and a 1 ms window cut from just before
@@ -20,9 +20,6 @@ from pathlib import Path
 
 import numpy as np
 
-from classify import cross, features
-from distance import WINDOW, edge
-from follow import AFTER, BEFORE, MODE, cut
 from scene import PRE, blocks
 from sets import FOLDER, OBJECTS, read
 
@@ -30,6 +27,43 @@ HERE = Path(__file__).parent
 SEALED = HERE.parent / "recordings" / "sealed"
 MS = 48
 SHOWN = 2 * MS            # the profile kept: 0 to 2 ms after the direct sound
+
+# Copied from classify.py, distance.py and follow.py, so that this runs without torch or matplotlib, which those
+# import. Change them there and here together.
+WINDOW = slice(PRE + 12, PRE + 76)      # distance.WINDOW
+BEFORE, AFTER = 10, 38                  # follow.BEFORE, follow.AFTER
+MODE = "heard"                          # follow.MODE
+
+
+def cross(names):
+    """classify.cross: the pairs that go from a speaker to the mic at the other end of the phone."""
+    return [i for i, n in enumerate(names) if n.split(" spk > ")[0] != n.split(" spk > ")[1].replace(" mic", "")]
+
+
+def features(E, mode):
+    """classify.features"""
+    d = 20 * np.log10(np.abs(E) + 1e-12)
+    floor = -80.0
+    if mode != "heard":
+        d = d - 10 * np.log10(np.mean(np.abs(E) ** 2, axis=(1, 2) if mode == "shape" else 2, keepdims=True))
+        floor = -50.0
+    return np.ascontiguousarray((np.clip(d, floor, floor + 60) - floor) / 60, dtype=np.float32)
+
+
+def edge(p):
+    """distance.edge: where the echo's power over WINDOW first reaches half its peak, ms after the direct sound."""
+    k = int(np.argmax(p))
+    i = k
+    while i > 0 and p[i - 1] >= 0.5 * p[k]:
+        i -= 1
+    at = i if i == 0 else i - 1 + (0.5 * p[k] - p[i - 1]) / (p[i] - p[i - 1])
+    return (at + WINDOW.start - PRE) / MS
+
+
+def cut(E, start):
+    """follow.cut: the window of each example, starting at sample start[n]"""
+    i = (start[:, None] + np.arange(BEFORE + AFTER))[:, None].repeat(E.shape[1], 1)
+    return np.take_along_axis(E, i, 2)
 
 
 def window(Q, B, names, pairs):
