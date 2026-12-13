@@ -11,8 +11,9 @@ front of it, how far away it is, and which of two objects it is: a 3D-printed fi
 
 - **Setup.** The phone stands on a paper mat marked by distance. The app shuffles the positions and says
   which object to place and where. Recordings begin automatically on a delay so the phone isn't touched.
-- **Each set.** An empty scene, then both objects at one mark, 10 to 20 cm out. Each block of 7 sets has
-  an empty trial, and repeats its first mark at the end to check for drift.
+- **Each set.** The empty scene, recorded for reference, then both objects at one mark, 10 to 20 cm out. Each
+  block of 7 sets also has an empty trial, where a hand reaches in and leaves nothing, and repeats its first mark
+  at the end to check for drift.
 - **Sealed test.** Blocks A to C built the method, always tested on a block it hadn't trained on. Block D
   stayed unopened until the tests and pass marks were [committed](analysis/sealed.py).
 
@@ -28,7 +29,7 @@ front of it, how far away it is, and which of two objects it is: a 3D-printed fi
 | Distance within 2 cm | 38 of 42 | 13 of 14 | 11 of 14 | **Missed** |
 | Object detected | 41 of 42 | 13 of 14 | 14 of 14 | Pass |
 | Empty mat reported as empty | 3 of 3 | 1 of 1 | 1 of 1 | Pass |
-| Same answer at 2.8 s as at 10 s | | 13 of 14 | 14 of 14 | Pass |
+| Same answer after 2.8 s as after 10 s | | 13 of 14 | 14 of 14 | Pass |
 | App matches Python | | Same answers, P(fish) gaps of at most 0.05 | Same answers, one gap of 0.0545 | **Missed** |
 
 All three distance misses are the bobblehead at 10 to 14 cm, the weak spot blocks A to C had already shown.
@@ -72,8 +73,8 @@ Trained on blocks A to C alone, it also names 49 of 52 recordings from earlier s
 2. **Isolate the echo.** Pings are aligned with an empty scene to a fraction of a sample, averaged in fours, and
    the empty scene subtracted.
 3. **Find the object.** Under −54 dB, nothing is there. Otherwise the echo's front edge gives the distance.
-4. **Name it.** A 1 ms window from that edge goes to a 1-D CNN of about 9,000 parameters, level left in, and the
-   answer is the average so far.
+4. **Name it.** A 1 ms window from that edge goes to a 1-D CNN of about 9,000 parameters, with its loudness left in,
+   and the answer is the average so far.
 
 A nearest class mean on the same input names 41 of 42 and 13 of 14, against the CNN's 42 and 14, so these data
 barely make the case for the network. The model is 48 KB in ExecuTorch, with the signal chain in Java.
